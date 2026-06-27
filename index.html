@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Hub 🔥</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #1a1a1a;
+      border-bottom: 2px solid #333;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ff3b3b;
+    }
+
+    header p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border-left: 5px solid #ff3b3b;
+    }
+
+    .match {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .prediction {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .green { color: #00ff88; }
+    .yellow { color: #ffd700; }
+    .red { color: #ff4d4d; }
+
+    ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: #ccc;
+    }
+
+    .score {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>TODAY’S PREDICTIONS 🔥</h1>
+  <p>Form-based match insights — updated daily</p>
+</header>
+
+<div class="container" id="matches"></div>
+
+<script>
+const data = [
+  {
+    match: "Arsenal vs Chelsea",
+    prediction: "Arsenal Win 🟢 (High Confidence)",
+    class: "green",
+    reasons: [
+      "Better recent form (3W 1D 1L)",
+      "Strong home record",
+      "Chelsea weak away defense"
+    ],
+    score: "Arsenal 9 — Chelsea 5"
+  },
+  {
+    match: "Real Madrid vs Barcelona",
+    prediction: "Real Madrid Win 🟡 (Medium Confidence)",
+    class: "yellow",
+    reasons: [
+      "Balanced recent form",
+      "Home advantage slight edge",
+      "Head-to-head very close"
+    ],
+    score: "Real 8 — Barca 7"
+  },
+  {
+    match: "Man City vs Liverpool",
+    prediction: "Risky Match 🔴 (Low Confidence)",
+    class: "red",
+    reasons: [
+      "Both teams in top form",
+      "Unpredictable matchup",
+      "High attacking strength on both sides"
+    ],
+    score: "City 8 — Liverpool 8"
+  }
+];
+
+const container = document.getElementById("matches");
+
+data.forEach(game => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <div class="match">${game.match}</div>
+    <div class="prediction ${game.class}">${game.prediction}</div>
+    <ul>
+      ${game.reasons.map(r => `<li>${r}</li>`).join("")}
+    </ul>
+    <div class="score">${game.score}</div>
+  `;
+
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
